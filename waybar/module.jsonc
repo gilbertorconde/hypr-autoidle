@@ -1,0 +1,13 @@
+// Add to your waybar modules file (e.g. ~/.config/waybar/modules.json or config),
+// then put "custom/hypridle" in modules-left, modules-center or modules-right.
+"custom/hypridle": {
+  "format": "{}",
+  "return-type": "json",
+  "escape": true,
+  "exec-on-event": true,
+  "interval": 10,
+  "signal": 9,
+  "exec": "~/.local/bin/hypr-autoidle status",
+  "on-click": "~/.local/bin/hypr-autoidle toggle",
+  "on-click-right": "hyprlock"
+}

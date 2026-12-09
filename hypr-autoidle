@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# hypr-autoidle: toggle hypridle on and off from waybar.
+#   status: print waybar JSON
+#   toggle: stop hypridle (auto idle off) or start it again (auto idle on)
+
+signal_waybar() { pkill -RTMIN+9 waybar 2>/dev/null; }
+
+case "$1" in
+  status)
+    if pgrep -x hypridle >/dev/null; then
+      printf '{"text":"\U000f04b2","class":"active","tooltip":"Auto idle on: screen locks/sleeps when idle\\nClick to disable"}\n'
+    else
+      printf '{"text":"\U000f0176","class":"notactive","tooltip":"Auto idle off: idle lock/sleep disabled\\nClick to enable"}\n'
+    fi
+    ;;
+  toggle)
+    if pgrep -x hypridle >/dev/null; then
+      pkill -x hypridle
+      notify-send -a "Auto idle" "Auto idle off" "Idle lock and sleep disabled"
+    else
+      setsid -f hypridle >/dev/null 2>&1
+      notify-send -a "Auto idle" "Auto idle on" "Idle lock and sleep enabled"
+    fi
+    sleep 0.3
+    signal_waybar
+    ;;
+  *)
+    echo "usage: $(basename "$0") {status|toggle}" >&2; exit 1 ;;
+esac

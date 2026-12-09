@@ -1,0 +1,14 @@
+/* Add to your waybar style.css. */
+#custom-hypridle {
+    margin-right: 16px;
+}
+
+/* Auto idle on (hypridle running) */
+#custom-hypridle.active {
+    color: @iconcolor; /* use any color if your theme has no @iconcolor */
+}
+
+/* Auto idle off (hypridle stopped, screen stays awake) */
+#custom-hypridle.notactive {
+    color: #dc2f2f;
+}
